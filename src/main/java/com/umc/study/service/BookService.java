@@ -24,4 +24,8 @@ public class BookService {
     public void createBook(Map<String, Object> body){
         bookRepository.save(body);
     }
+
+    public java.util.List<java.util.Map<String, Object>> getBooksByCategory(Long categoryId) {
+        return bookRepository.findByCategoryId(categoryId);
+    }
 }

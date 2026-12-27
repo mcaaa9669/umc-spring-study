@@ -35,5 +35,9 @@ public class BookRepository {
                 body.get("description")
         );
     }
-}
 
+    public java.util.List<java.util.Map<String, Object>> findByCategoryId(Long categoryId) {
+        String sql = "SELECT * FROM book WHERE category_id = ?";
+        return jdbcTemplate.queryForList(sql, categoryId);
+    }
+}
